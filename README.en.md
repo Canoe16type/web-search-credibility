@@ -43,8 +43,8 @@ LICENSE                                  MIT
 
 Download one of the release packages; each contains a standard `SKILL.md` at its root:
 
-- `web-search-credibility-zh-v1.0.0.zip`: Chinese
-- `web-search-credibility-en-v1.0.0.zip`: English
+- `web-search-credibility-zh-v1.1.0.zip`: Chinese
+- `web-search-credibility-en-v1.1.0.zip`: English
 
 Or copy `SKILL.en.md` and `references/authoritative-sources.en.md` into your agent's skill directory.
 
