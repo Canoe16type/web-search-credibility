@@ -2,6 +2,19 @@
 
 A supplement to `SKILL.en.md`. It is not tied to any country, platform, or search vendor.
 
+## Shortest credible path
+
+Start with the shortest path by domain, then cross-check:
+
+| Domain | Shortest path |
+| --- | --- |
+| Software / API | Official docs → Release / CHANGELOG → package registry → official issue/discussion if needed |
+| Policy / law | Government/regulator site → policy/law text → document number and date → archived copy |
+| Companies / finance | Company IR → exchange filing/regulatory disclosure → annual report/prospectus → reliable media for context |
+| Academia / medicine | DOI / PubMed / journal site → separate preprints from peer-reviewed papers → check retractions/errata → guidelines/reviews |
+| Games / anime | Official site/announcements → official wiki → community wiki for names only if needed (label unofficial) |
+| Products / pricing | Official product page → official specs → marketplace pages only as leads |
+
 ## General priority
 
 1. Official text / standard / first-party announcement

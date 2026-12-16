@@ -26,15 +26,27 @@ If only search snippets are available and the page cannot be fetched:
 - Do not treat a snippet as full context.
 - Try to verify key claims with another fetchable source.
 
+## Retrieval modes (choose by risk)
+
+Pick the lightest mode that matches the cost of being wrong:
+
+| Mode | Use when | Minimum retrieval |
+| --- | --- | --- |
+| quick | Low risk: single fact, official page directly reachable, no conflict | 1 official query + verify the original page |
+| standard | Medium risk: cross-checking, source tiers, or comparison needed | At least 2 independent queries; 2 sources for key claims |
+| deep-research | High risk: law/medical/finance/security/high controversy/multiple conflicts | Multiple queries + evidence ledger + conflict handling + limitations |
+
+Risk mapping: low = quick, medium = standard, high = deep-research. If unsure, go one level higher. If quick finds a conflict, no original page, or no official source, escalate immediately.
+
 ## Workflow
 
 1. **Identify domain and search type**: decide whether the task needs web, news, images, scholarly, or finance search, then choose authoritative sources (`references/authoritative-sources.en.md`).
 2. **Check API capabilities**: use the API Capability Matrix below to confirm supported verticals, date filters, language/region, domain filters, pagination, extraction, and image metadata. If a capability is unavailable, fall back to web search and state the limitation.
-3. **Plan retrieval**: prepare at least two queries (official name/original language + general description); add official-site search, news date filters, or similar-image search when needed. Do not stop after one query.
+3. **Plan retrieval**: size the plan to the mode (quick: at least 1 official query; standard/deep: at least 2 queries using official name/original language + general description); add official-site search, news date filters, or similar-image search when needed.
 4. **Build queries**: natural language + official site name; use domain filters when supported; official sources often look like `docs.<domain>`, `<domain>/support`, `<domain>/news`, official repositories and releases; locate names in the user's language, then verify details in the official language or English.
 5. **Execute search**: choose the right vertical; never present web search as image/scholarly/finance research.
 6. **Classify and verify sources**: distinguish official from third-party sources; verify domains, publishers, redirects, and archives per "Primary-source verification".
-7. **Cross-check and keep an evidence ledger**: use two independent authoritative sources for consequential claims; label single-source claims; record claim → source → date → status with S-numbers.
+7. **Cross-check and keep an evidence ledger**: for standard/deep, use two independent authoritative sources for consequential claims; quick single-source claims must be labeled; record claim → source → date → status with S-numbers.
 8. **Fetch evidence and deliver**: verify original pages/source pages by type; output conclusion, evidence, recency, confidence, and sources.
 
 ## API Capability Matrix
@@ -155,6 +167,13 @@ When sources disagree:
 
 **official text / standard / first-party announcement / official repository > reliable secondary > community**
 
+Decision order: (1) is one side an official original/first-party announcement; (2) which is newer; (3) which is closer to the original data/release; (4) is one only a repost/aggregator; (5) if still unresolved, present both and mark low confidence.
+
+Standard phrasing:
+
+- Sources A and B conflict. A is an official announcement and is newer, so prioritize A; B may be based on an outdated version or page.
+- The two sources conflict and neither can be verified as more reliable; confidence: low.
+
 Do not split the difference, and do not present low-quality sources as equal to official ones.
 
 ## Output
@@ -200,16 +219,23 @@ Rules: put citations after the body; list only sources actually used; label sing
 
 ## Pre-delivery self-check
 
-1. Did this answer use search, page fetching, or external information?
-2. If yes, are the sources included?
-3. Were key claims checked against the original/source page?
-4. Are conflicting sources explained?
-5. Did I present inference as fact?
-6. Did I cite a content farm?
-7. Did I state an "as of" date for real-time facts?
-8. Does every key claim have an S-ID or an inference label?
-9. Did I pass off snippets as originals, or web search as image/scholarly/finance research?
-10. Does the confidence level match the evidence?
+### Hard failures (do not deliver if any apply)
+
+1. External information is used without sources
+2. Real-time information lacks an "as of YYYY-MM-DD" date
+3. A key claim was not checked against the original/source page
+4. A snippet is passed off as the original, or web search as image/scholarly/finance research
+5. Inference is presented as fact
+6. Conflicting sources are not mentioned at all
+
+### Quality checks
+
+- Key claims are cross-checked (standard/deep: two independent sources)
+- Confidence matches the evidence
+- S-IDs/evidence ledger are present
+- Access time and publication/update dates are recorded
+- API capability limits are disclosed
+- Content farms are avoided
 
 External information without citations is an incomplete answer.
 
@@ -226,4 +252,5 @@ External information without citations is an incomplete answer.
 ## References
 
 - `references/authoritative-sources.en.md`
+- `references/failure-cases.en.md`
 - `examples/citation-styles.en.md`
